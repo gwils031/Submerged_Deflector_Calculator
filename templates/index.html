@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero">
+    <h2>Professional Hydraulic Deflector Design Analysis</h2>
+    <p class="subtitle">Multi-scenario flow analysis with dimensionless parameters</p>
+</div>
+
+<div class="mode-cards">
+    <div class="card">
+        <div class="card-icon">📊</div>
+        <h3>Quick Design</h3>
+        <p>Direct input of tailwater depth (H) and velocity (U) for rapid design analysis across 4 recurrence intervals.</p>
+        <ul class="feature-list">
+            <li>✓ 1, 5, 10, 100-year flow scenarios</li>
+            <li>✓ Dimensionless parameter calculations</li>
+            <li>✓ Geometric feasibility checks</li>
+            <li>✓ Momentum and energy analysis</li>
+        </ul>
+        <a href="/quick-design" class="btn btn-primary">Start Quick Design</a>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">🔬</div>
+        <h3>Hydraulic Calculation</h3>
+        <p>Input discharge (Q) and channel geometry. Manning's equation solver automatically calculates H and U.</p>
+        <ul class="feature-list">
+            <li>✓ Manning's equation solver</li>
+            <li>✓ Multiple channel shapes</li>
+            <li>✓ Automatic depth/velocity calculation</li>
+            <li>✓ Full scenario comparison</li>
+        </ul>
+        <a href="/hydraulic-calc" class="btn btn-primary">Start Hydraulic Calc</a>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">⚗️</div>
+        <h3>Flume Scaling</h3>
+        <p>Scale full-scale designs to laboratory flume models using Froude number similarity.</p>
+        <ul class="feature-list">
+            <li>✓ Froude similarity scaling</li>
+            <li>✓ Velocity and discharge scaling</li>
+            <li>✓ Time scale calculations</li>
+            <li>✓ Similarity verification</li>
+        </ul>
+        <a href="/flume-scaling" class="btn btn-primary">Start Flume Scaling</a>
+    </div>
+</div>
+
+<div class="info-section">
+    <h3>Key Features</h3>
+    <div class="feature-grid">
+        <div class="feature-item">
+            <strong>Dimensionless Parameters</strong>
+            <p>X*, h*, S*, L*, r* normalized by tailwater depth H</p>
+        </div>
+        <div class="feature-item">
+            <strong>Multi-Scenario Analysis</strong>
+            <p>Simultaneous evaluation of 1, 5, 10, and 100-year flow events</p>
+        </div>
+        <div class="feature-item">
+            <strong>Flow Momentum</strong>
+            <p>Lateral momentum, circulation reduction, energy dissipation</p>
+        </div>
+        <div class="feature-item">
+            <strong>Bank Reach Validation</strong>
+            <p>Geometric feasibility checks with shortfall calculations</p>
+        </div>
+        <div class="feature-item">
+            <strong>Scour Assessment</strong>
+            <p>Potential scour risk estimation based on flow parameters</p>
+        </div>
+        <div class="feature-item">
+            <strong>Export Options</strong>
+            <p>Download results as CSV or JSON for documentation</p>
+        </div>
+    </div>
+</div>
+
+<div class="documentation">
+    <h3>Documentation</h3>
+    <p>This tool implements dimensionless hydraulic design principles for submerged deflector structures. All calculations follow established hydraulic engineering practices with:</p>
+    <ul>
+        <li>Manning's equation for normal depth calculations (Newton-Raphson solver)</li>
+        <li>Froude number analysis for flow regime classification</li>
+        <li>Momentum balance for lateral flow redistribution</li>
+        <li>Energy dissipation estimates based on structure geometry</li>
+        <li>Geometric feasibility validation with user warnings</li>
+    </ul>
+</div>
+{% endblock %}

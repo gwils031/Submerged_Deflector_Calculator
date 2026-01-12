@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% block title %}Quick Design - Deflector Calculator{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Quick Design Mode</h2>
+    <p>Direct input of tailwater depth (H) and velocity (U) for each recurrence interval</p>
+</div>
+
+<div class="form-container">
+    <form id="quickDesignForm">
+        <div class="form-section">
+            <h3>Common Parameters</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="W_r">Required Bank Reach (W_r)</label>
+                    <input type="number" id="W_r" name="W_r" value="100" step="0.1" required>
+                    <span class="unit">ft</span>
+                </div>
+                <div class="form-group">
+                    <label for="theta">Deflector Angle (θ)</label>
+                    <input type="number" id="theta" name="theta" value="18" min="12" max="25" step="0.1" required>
+                    <span class="unit">degrees</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section collapsible">
+            <h3>
+                <span>Dimensionless Parameters (Optional)</span>
+                <button type="button" class="toggle-btn" onclick="toggleSection(this)">Show</button>
+            </h3>
+            <div class="collapsible-content" style="display: none;">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="X_star">X* (Apex location)</label>
+                        <input type="number" id="X_star" name="X_star" value="1.0" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="h_star">h* (Structure height)</label>
+                        <input type="number" id="h_star" name="h_star" value="0.25" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label for="S_star">S* (Submergence)</label>
+                        <input type="number" id="S_star" name="S_star" value="0.8" step="0.01">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="L_star">L* (Structure length)</label>
+                        <input type="number" id="L_star" name="L_star" value="7.0" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="r_star">r* (Apex radius)</label>
+                        <input type="number" id="r_star" name="r_star" value="0.3" step="0.01">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3>Flow Scenarios</h3>
+            
+            <div class="scenario-card">
+                <h4>1-Year Flow</h4>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="H_1">Tailwater Depth (H)</label>
+                        <input type="number" id="H_1" name="H_1" value="20" step="0.1" required>
+                        <span class="unit">ft</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="U_1">Velocity (U)</label>
+                        <input type="number" id="U_1" name="U_1" value="8" step="0.1" required>
+                        <span class="unit">ft/s</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scenario-card">
+                <h4>5-Year Flow</h4>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="H_5">Tailwater Depth (H)</label>
+                        <input type="number" id="H_5" name="H_5" value="25" step="0.1" required>
+                        <span class="unit">ft</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="U_5">Velocity (U)</label>
+                        <input type="number" id="U_5" name="U_5" value="10" step="0.1" required>
+                        <span class="unit">ft/s</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scenario-card">
+                <h4>10-Year Flow</h4>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="H_10">Tailwater Depth (H)</label>
+                        <input type="number" id="H_10" name="H_10" value="30" step="0.1" required>
+                        <span class="unit">ft</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="U_10">Velocity (U)</label>
+                        <input type="number" id="U_10" name="U_10" value="12" step="0.1" required>
+                        <span class="unit">ft/s</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scenario-card">
+                <h4>100-Year Flow</h4>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="H_100">Tailwater Depth (H)</label>
+                        <input type="number" id="H_100" name="H_100" value="40" step="0.1" required>
+                        <span class="unit">ft</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="U_100">Velocity (U)</label>
+                        <input type="number" id="U_100" name="U_100" value="15" step="0.1" required>
+                        <span class="unit">ft/s</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-large">Calculate Design</button>
+            <button type="button" class="btn btn-secondary" onclick="resetForm()">Reset</button>
+        </div>
+    </form>
+</div>
+
+<div id="resultsContainer" style="display: none;">
+    <div class="results-header">
+        <h2>Design Results</h2>
+        <div class="export-buttons">
+            <button class="btn btn-export" onclick="exportCSV()">📥 Export CSV</button>
+            <button class="btn btn-export" onclick="exportJSON()">📥 Export JSON</button>
+        </div>
+    </div>
+    
+    <div id="results"></div>
+</div>
+
+<div id="loadingSpinner" class="loading-spinner" style="display: none;">
+    <div class="spinner"></div>
+    <p>Calculating design parameters...</p>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/quick_design.js') }}"></script>
+{% endblock %}

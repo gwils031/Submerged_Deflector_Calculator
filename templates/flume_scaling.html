@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Flume Scaling - Deflector Calculator{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Flume Scaling Mode</h2>
+    <p>Scale full-scale designs to laboratory flume models using Froude number similarity</p>
+</div>
+
+<div class="form-container">
+    <form id="flumeScalingForm">
+        <div class="form-section">
+            <h3>Prototype (Full-Scale) Parameters</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="H_prototype">Tailwater Depth (H)</label>
+                    <input type="number" id="H_prototype" name="H_prototype" value="30" step="0.1" required>
+                    <span class="unit">ft</span>
+                </div>
+                <div class="form-group">
+                    <label for="U_prototype">Velocity (U)</label>
+                    <input type="number" id="U_prototype" name="U_prototype" value="12" step="0.1" required>
+                    <span class="unit">ft/s</span>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="Q_prototype">Discharge (Q) - Optional</label>
+                    <input type="number" id="Q_prototype" name="Q_prototype" placeholder="Auto-calculated" step="0.1">
+                    <span class="unit">ft³/s</span>
+                </div>
+                <div class="form-group">
+                    <label for="b_prototype">Channel Width (b) - For Q calc</label>
+                    <input type="number" id="b_prototype" name="b_prototype" value="100" step="0.1">
+                    <span class="unit">ft</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3>Model Scaling</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="scaling_factor">Scaling Factor (Length Ratio)</label>
+                    <input type="number" id="scaling_factor" name="scaling_factor" value="0.1" step="0.01" min="0.01" max="1" required>
+                    <span class="help-text">Model length = Prototype length × scaling factor</span>
+                </div>
+            </div>
+            <div class="scaling-presets">
+                <p><strong>Common scales:</strong></p>
+                <button type="button" class="btn-preset" onclick="setScale(0.05)">1:20</button>
+                <button type="button" class="btn-preset" onclick="setScale(0.1)">1:10</button>
+                <button type="button" class="btn-preset" onclick="setScale(0.2)">1:5</button>
+                <button type="button" class="btn-preset" onclick="setScale(0.25)">1:4</button>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-large">Calculate Scaling</button>
+            <button type="button" class="btn btn-secondary" onclick="resetForm()">Reset</button>
+        </div>
+    </form>
+</div>
+
+<div id="resultsContainer" style="display: none;">
+    <div class="results-header">
+        <h2>Scaling Results</h2>
+    </div>
+    
+    <div id="results"></div>
+</div>
+
+<div id="loadingSpinner" class="loading-spinner" style="display: none;">
+    <div class="spinner"></div>
+    <p>Calculating Froude similarity scaling...</p>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/flume_scaling.js') }}"></script>
+{% endblock %}
